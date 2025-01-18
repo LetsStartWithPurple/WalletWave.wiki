@@ -37,7 +37,7 @@ Join the WalletWave community to share ideas, ask questions, or contribute:
 ## Contributing  
 We welcome contributions! If you'd like to help improve WalletWave, please see:
 - Contributing Guidelines
-- Code of Conduct
+- [Code of Conduct](https://github.com/LetsStartWithPurple/WalletWave/blob/main/CODE_OF_CONDUCT.md)
 
 ## Disclaimer  
 **WalletWave** is for educational and informational purposes only. Please do your own research and use additional tools for analysis before making any financial decisions. 
