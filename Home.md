@@ -30,8 +30,8 @@ Learn how to extend WalletWave:
 ---
 ## Community and Support  
 Join the WalletWave community to share ideas, ask questions, or contribute:
-- GitHub Discussions
-- Report Issues
+- [GitHub Discussions](https://github.com/LetsStartWithPurple/WalletWave/discussions)
+- [Report Issues](https://github.com/LetsStartWithPurple/WalletWave/issues)
 - Discord (Coming Soon)
 
 ## Contributing  
