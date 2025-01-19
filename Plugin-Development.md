@@ -1,0 +1,72 @@
+# How to Create a Custom Plugin
+
+## Overview
+Custom plugins allow you to extend the functionality of WalletWave. This guide provides instructions to create your own plugin. 
+
+---
+
+### 1. Import Required Modules
+Every plugin should include the following imports.  
+```python
+from WalletWave.plugins.utils.plugin_interface import PluginInterface
+from WalletWave.repositories.gmgn_repo import GmgnRepo
+from WalletWave.config import ConfigManager
+from WalletWave.utils.logging_utils import setup_logger
+```
+- `PluginInterface`: The base interface for all plugins.
+- `GmgnRepo`: Provides access to the GMGN repository for wallet and token data.
+- `setup_logger`: Sets up logging for debugging and information logs.
+- `ConfigManager`: Manages configuration settings. 
+
+---
+### 2. Define Your Plugin Class
+- Create a new Python class that inherits from `PluginInterface`.
+- Implement the abstract methods required by the interface.  
+
+**Example:**
+```python
+class MyCustomPlugin(PluginInterface):
+    def __init__(self, config_manager: Config manager):
+        super().__init__(config_manager)
+        self.logger = setup_logger("MyCustomPlugin")
+```
+
+### 3. Implement Abstract Methods
+Your plugin must implement the following methods:  
+
+`get_name(self) -> str`
+- Returns the name displayed in the plugin menu.
+```python
+def get_name(self) -> str:
+    return "My Custom Plugin"
+```
+
+`get_description(self) -> str`
+- Provides a brief description of the plugin's functionality.
+```python
+def get_description(self) -> str:
+    return "This plugin takes your wallet to the moon!"
+```
+
+`initialize(self, config: dict = None) -> None`
+- Initializes the plugin, loads configurations, and prepares resources.
+```python
+def initialize(self, config: dict = None) -> None:
+    self.logger.info("Initializing My Custom Plugin...")
+```
+
+`execute(self, data: any) -> any`
+- The main logic of your plugin.
+```python
+def execute(self, data: any = None) -> any:
+    self.logger.info("Executing My Custom Plugin...")
+    return []
+```
+
+`finalize(self) -> None`
+- Cleans up resources after execution.
+```python
+def finalize(self) -> None:
+   self.logger.info("Finalizing My Custom Plugin...")
+```
+ 
