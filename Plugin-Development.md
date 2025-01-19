@@ -150,8 +150,35 @@ Each plugin operates as a self-contained module and retrieves all necessary sett
 The `execute` method's return value is muy importante, as WalletWave automatically sends it to the **FileUtils** module for exporting. (Unless export is turned off by the user)
 
 **What You Can Return**
-- A list, dictionary, or any other structured data.
-- Ensure the data is in a format that can be serialized for CSV files  
+- A list of dictionaries
+```python
+data = [
+{"wallet_address": "0x678", "wallet_tag": "smart_degen"}, 
+{"wallet_address": "0x123", "wallet_tag": "snipe_bot"}, 
+]
+```
+- A list of Dataclasses
+```python
+from dataclasses import dataclass
+
+@dataclass
+class WalletData:
+    wallet_address: str
+    wallet_tag: str
+    winrate: float
+
+def execute(self) -> list:
+    self.logger.info("Executing My Custom Plugin...")
+    data = [
+        WalletData(wallet_address="0x678", wallet_tag="smart_degen", winrate=0.80),
+        WalletData(wallet_address="0x123", wallet_tag="snipe_bot", winrate=0.90),
+    ]
+    return data
+```
+- If your plugin generates a single result (e.g., a single dictionary), you must wrap it in a list:
+    ```python
+    data = [{"wallet_address": "0x678", "wallet_tag": "smart_degen", "winrate": 0.85}]
+    ```
 
 **Workflow of Returning Data**
 1. Process data in `execute`:
