@@ -175,7 +175,7 @@ The `execute` method's return value is muy importante, as WalletWave automatical
     - Use `setup_logger` functions to log key steps 
 
 ## Advanced Topics
-Sometimes the default methods just isn't enough to lift your rocket. Utilizing some custom techniques, you can give your plugin some extra lift. 
+Sometimes the default methods just isn't enough to lift your rocket. Utilizing some custom techniques can give your plugin some extra lift. 
 
 ### 1. Custom Methods and Utilities
 To extend functionality, create **Helper Methods**. Encapsulate reusable logic (filtering, parsing, etc.). These functions are not part of the `PluginInterface` abstract methods, but will definitely enhance your plugin. 
