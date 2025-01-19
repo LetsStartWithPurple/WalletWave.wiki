@@ -101,3 +101,38 @@ class MyCustomPlugin(PluginInterface):
     def finalize(self) -> None:
         self.logger.info("Finalizing My Custom Plugin...")
 ```
+### Plugin Lifecycle
+The plugin lifecycle follows these steps:
+> 1. Initialization: Prepares the plugin for execution (loads configs, initialize variables, initial logging, etc)
+> 2. Execution: Perform the plugin's main functionality
+> 3. Finalization: Clean up resources and finalize operations
+
+## Advanced Topics
+Sometimes the default methods just isn't enough to lift your rocket. Utilizing some custom techniques, you can give your plugin some extra lift. 
+
+### 1. Custom Methods and Utilities
+To extend functionality, create **Helper Methods**. Encapsulate reusable logic (filtering, parsing, etc.)  
+
+Here is an example of a custom method from the [TopWallets](https://github.com/LetsStartWithPurple/WalletWave/blob/main/src/WalletWave/plugins/top_wallets.py) plugin:
+```python
+def filter_by_winrate(self, wallet_tuples: List[tuple]) -> List[dict]:
+    """
+    Filters wallets based on win rate and converts the result to a list of dictionaries.
+
+    :param wallet_tuples: List of tuples (wallet_activity, wallet_address).
+    :return: List of dictionaries with filtered wallet data.
+    """
+    filtered_wallets = []
+
+    for wallet_activity, wallet_address in wallet_tuples:
+        winrate = wallet_activity.wallet_data.winrate
+        if winrate is not None and winrate >= self.win_rate:
+            wallet_dict = wallet_activity.to_summary(wallet_address)
+            filtered_wallets.append(wallet_dict)
+            self.logger.info(f"Wallet {wallet_address} passed with winrate: {winrate}.")
+        else:
+            self.logger.info(f"Wallet {wallet_address} failed with winrate: {winrate}.")
+
+    return filtered_wallets
+```
+
