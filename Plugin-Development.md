@@ -5,6 +5,10 @@ Custom plugins allow you to extend the functionality of WalletWave. This guide p
 
 ---
 
+### 1. Create a Plugin File
+- Place your plugin file in the `plugins` folder. 
+> src/WalletWave/plugins
+
 ### 1. Import Required Modules
 Every plugin should include the following imports.  
 ```python
