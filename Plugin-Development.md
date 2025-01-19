@@ -7,6 +7,7 @@ Custom plugins allow you to extend the functionality of WalletWave. This guide p
 - Place your plugin file in the `plugins` folder.  
 
    ```src/WalletWave/plugins```
+- Name your file based on [PEP 8 naming conventions](https://peps.python.org/pep-0008/#package-and-module-names) (e.g. `custom_plugin.py`). WalletWave will automatically scan the `plugins` folder for any .py files. 
 
 ### 2. Import Required Modules
 Every plugin should include the following imports.  
