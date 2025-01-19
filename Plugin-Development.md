@@ -44,6 +44,13 @@ def get_name(self) -> str:
     return "My Custom Plugin"
 ```
 
+`get_version(self) -> str:`
+- Provides the plugin version. Utilize [Semantic Versioning](https://semver.org/) when updating your plugin.
+```python
+def get_version(self) -> str:
+    return "1.0.0"
+```
+
 `get_description(self) -> str`
 - Provides a brief description of the plugin's functionality.
 ```python
@@ -51,17 +58,17 @@ def get_description(self) -> str:
     return "This plugin takes your wallet to the moon!"
 ```
 
-`initialize(self, config: dict = None) -> None`
-- Initializes the plugin, loads configurations, and prepares resources.
+`initialize(self) -> None`
+- Initializes the plugin and prepares resources.
 ```python
-def initialize(self, config: dict = None) -> None:
+def initialize(self) -> None:
     self.logger.info("Initializing My Custom Plugin...")
 ```
 
-`execute(self, data: any) -> any`
+`execute(self) -> any`
 - The main logic of your plugin.
 ```python
-def execute(self, data: any = None) -> any:
+def execute(self) -> any:
     self.logger.info("Executing My Custom Plugin...")
     return []
 ```
@@ -72,7 +79,7 @@ How it works:
 
 1. The execute() method processes the plugin's logic and returns data:
 ```python
-def execute(self, data: any = None) -> any:
+def execute(self) -> any:
     result = [...] # Your processed data
     return result
 ```
@@ -113,11 +120,15 @@ class MyCustomPlugin(PluginInterface):
     def get_description(self) -> str:
         return "This plugin takes your wallet to the moon!"
 
+    def get_version(self) -> str:
+        return "1.0.0"
+
     def initialize(self, config: dict = None) -> None:
         self.logger.info("Initializing My Custom Plugin...")
 
     def execute(self, data: any = None) -> any:
         self.logger.info("Executing My Custom Plugin...")
+        # plugin logic
         return []
 
     def finalize(self) -> None:
