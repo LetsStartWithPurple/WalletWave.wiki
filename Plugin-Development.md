@@ -3,13 +3,13 @@
 ## Overview
 Custom plugins allow you to extend the functionality of WalletWave. This guide provides instructions to create your own plugin. 
 
----
 
 ### 1. Create a Plugin File
-- Place your plugin file in the `plugins` folder. 
-> src/WalletWave/plugins
+- Place your plugin file in the `plugins` folder.  
 
-### 1. Import Required Modules
+   ```src/WalletWave/plugins```
+
+### 2. Import Required Modules
 Every plugin should include the following imports.  
 ```python
 from WalletWave.plugins.utils.plugin_interface import PluginInterface
@@ -22,8 +22,7 @@ from WalletWave.utils.logging_utils import setup_logger
 - `setup_logger`: Sets up logging for debugging and information logs.
 - `ConfigManager`: Manages configuration settings. 
 
----
-### 2. Define Your Plugin Class
+### 3. Define Your Plugin Class
 - Create a new Python class that inherits from `PluginInterface`.
 - Implement the abstract methods required by the interface.  
 
@@ -35,7 +34,7 @@ class MyCustomPlugin(PluginInterface):
         self.logger = setup_logger("MyCustomPlugin")
 ```
 
-### 3. Implement Abstract Methods
+### 4. Implement Abstract Methods
 Your plugin must implement the following methods:  
 
 `get_name(self) -> str`
