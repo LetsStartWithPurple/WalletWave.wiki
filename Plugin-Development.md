@@ -3,7 +3,6 @@
 ## Overview
 Custom plugins allow you to extend the functionality of WalletWave. This guide provides instructions to create your own plugin. 
 
-
 ### 1. Create a Plugin File
 - Place your plugin file in the `plugins` folder.  
 
@@ -73,3 +72,32 @@ def finalize(self) -> None:
    self.logger.info("Finalizing My Custom Plugin...")
 ```
  
+### Example of Default Structure
+```python
+from WalletWave.plugins.utils.plugin_interface import PluginInterface
+from WalletWave.repositories.gmgn_repo import GmgnRepo
+from WalletWave.config import ConfigManager
+from WalletWave.utils.logging_utils import setup_logger
+
+
+class MyCustomPlugin(PluginInterface):
+    def __init__(self, config_manager: ConfigManager):
+        super().__init__(config_manager)
+        self.logger = setup_logger("MyCustomPlugin")
+
+    def get_name(self) -> str:
+        return "My Custom Plugin"
+
+    def get_description(self) -> str:
+        return "This plugin takes your wallet to the moon!"
+
+    def initialize(self, config: dict = None) -> None:
+        self.logger.info("Initializing My Custom Plugin...")
+
+    def execute(self, data: any = None) -> any:
+        self.logger.info("Executing My Custom Plugin...")
+        return []
+
+    def finalize(self) -> None:
+        self.logger.info("Finalizing My Custom Plugin...")
+```
