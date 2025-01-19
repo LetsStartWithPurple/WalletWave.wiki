@@ -65,6 +65,27 @@ def execute(self, data: any = None) -> any:
     return []
 ```
 
+When a plugin's `execute` method returns data, it is automatically sent to the **FileUtils** module for exporting. By default, data is exported in CSV format. 
+
+How it works:
+
+1. The execute() method processes the plugin's logic and returns data:
+```python
+def execute(self, data: any = None) -> any:
+    result = [...] # Your processed data
+    return result
+```
+
+2. The returned data is passed to the `export_data()` method of the `WalletWave` class (this is hard coded in the main class):
+```python
+def export_data(self, data, export_format='csv':
+    self.file_utils.export_wallet_data(data, export_format=export_format)
+```
+
+3. FileUtils saves the data in the specified format in the `src/WalletWave/data` folder.
+
+This is how you export your data in your plugins. 
+
 `finalize(self) -> None`
 - Cleans up resources after execution.
 ```python
@@ -111,9 +132,9 @@ The plugin lifecycle follows these steps:
 Sometimes the default methods just isn't enough to lift your rocket. Utilizing some custom techniques, you can give your plugin some extra lift. 
 
 ### 1. Custom Methods and Utilities
-To extend functionality, create **Helper Methods**. Encapsulate reusable logic (filtering, parsing, etc.)  
-
-Here is an example of a custom method from the [TopWallets](https://github.com/LetsStartWithPurple/WalletWave/blob/main/src/WalletWave/plugins/top_wallets.py) plugin:
+To extend functionality, create **Helper Methods**. Encapsulate reusable logic (filtering, parsing, etc.). These functions are not part of the `PluginInterface` abstract methods, but will definitely enhance your plugin. 
+   
+Here is an example of a custom method from the [TopWallets](https://github.com/LetsStartWithPurple/WalletWave/blob/main/src/WalletWave/plugins/top_wallets.py) plugin that filters wallets based on their `winrate`:
 ```python
 def filter_by_winrate(self, wallet_tuples: List[tuple]) -> List[dict]:
     """
@@ -134,5 +155,37 @@ def filter_by_winrate(self, wallet_tuples: List[tuple]) -> List[dict]:
             self.logger.info(f"Wallet {wallet_address} failed with winrate: {winrate}.")
 
     return filtered_wallets
+```
+
+### Custom Summaries
+If your plugin process any sort of data, you might need a custom summary function to structure or transform your complex data before returning or exporting it. Here's an example:
+```python
+def custom_summary(wallet_address, wallet_data):
+    """
+    Generates a custom summary for a wallet.
+    
+    :param wallet_address: The address of the wallet.
+    :param wallet_data: Wallet data containing various metrics.
+    :return: A dictionary summarizing wallet performance.
+    """
+    return {
+        "wallet_address": wallet_address,
+        "realized_profit": wallet_data.realized_profit,
+        "followers_count": wallet_data.followers_count,
+        "winrate": wallet_data.winrate,        
+    }
+```
+You would then call the `.to_summary` function and pass your `custom_summary` function like this:
+```python
+for wallet in top_wallets:
+    wallet_address = wallet.wallet_address
+    wallet_activity = self.analyze_wallet_activity(wallet_address, period=self.timeframe)
+
+    # store wallet data
+    data = wallet_activity.to_summary(
+        wallet_address, summary_func=custom_summary
+    )
+
+    return data
 ```
 
