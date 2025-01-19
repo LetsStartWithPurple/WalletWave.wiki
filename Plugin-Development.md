@@ -141,30 +141,13 @@ The plugin lifecycle follows these steps:
 > 3. Finalization: Clean up resources and finalize operations
 
 ## Handling Execute Data
-The `execute()` method is the core of your plugin. This is where all processing logic happens. Understanding how to handle the data (input and output) is critical for integrating with WalletWave's life-cycle. 
+The `execute()` method is the core of your plugin. This is where all processing logic happens. Understanding how to handle the output data is critical for integrating with WalletWave's life-cycle. 
 
-### Input (`data` parameter)
-The `data` parameter in `execute(self, data: any) -> any`:
-- **Purpose:** Optionally pass external input into your plugin (data from other plugins for example)
-- **Default behavior:**  If your plugin doesn't need external input, you can safely ignore it and set it to `None`.  
-
-**Example: Ignoring Input**
-```python
-def execute(self, data: any = None) -> any:
-    self.logger.info("Execute...")
-    return []
-```
-
-**Example: Using Input**
-```python
-def execute(self, data: list) -> any:
-    self.logger.info("Processing input data...")
-    result = [item for item in data if item.get("status") == "active"]
-    return result
-```
+### Input Data
+Each plugin operates as a self-contained module and retrieves all necessary settings and resources internally, see Plugin Configuration Management.
 
 ### Output (Return value)
-The `execute` method's return value is muy importante, as WalletWave automatically sends it to the **FileUtils** module for exporting.  
+The `execute` method's return value is muy importante, as WalletWave automatically sends it to the **FileUtils** module for exporting. (Unless export is turned off by the user)
 
 **What You Can Return**
 - A list, dictionary, or any other structured data.
@@ -174,8 +157,9 @@ The `execute` method's return value is muy importante, as WalletWave automatical
 1. Process data in `execute`:
     - Perform the main plugin logic
     - Structure the output data
-2. Export the data automatically:
-    - The returned data is passed to the `export_data` method in the WalletWave class: 
+2. Export the data:
+    - If `enable_export` is set to `False` in the `config.yaml` file, the export process will be skipped. If set to `True` (which is default) the data will be exported automatically.
+    - The returned data is passed to the `export_data` method in the WalletWave class.
     - By default, data is saved in CSV format in the `src/WalletWave/data` folder. 
 
 **Things to keep in mind**
@@ -184,7 +168,19 @@ The `execute` method's return value is muy importante, as WalletWave automatical
 - Handle Large Data:
     - If your plugin process large datasets, consider chunking or limiting the output size
 - Log Everything:
-    - Use `setup_logger` functions to log key steps 
+    - Use `setup_logger` functions to log key steps  
+
+**Example**
+```python
+def execute(self) -> any:
+    self.logger.info("Executing My Custom Plugin")
+    self.logger.info("Creating Export Data...")
+    data = [
+        {"wallet_address": "x567", "winrate": .80},
+        {"wallet_address": "x678", "winrate": .32}
+    ]
+    return data
+```
 
 ## Advanced Topics
 Sometimes the default methods just isn't enough to lift your rocket. Utilizing some custom techniques can give your plugin some extra lift. 
