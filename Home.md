@@ -11,14 +11,14 @@
 
 Whether you are looking to track wallet performance, be a plugin developer, collaborator, or integrate WalletWave into your workflow, this Wiki will help you get started. 
 
-## Getting Started
-1. **Installation**  
-- Learn how to install WalletWave on your system:
-    ### Prerequisites
-    - **[Python 3.8+](https://www.python.org/)**
-    - **[pip](https://pip.pypa.io/en/stable/installation/)**
-    - **[Git](https://git-scm.com/book/en/v2/Getting-Started-Installing-Git)** (to clone repo)
-    - **Build Tools** (`pip install build`)
+## Getting Started  
+    Installation  
+    - Learn how to install WalletWave on your system:
+        #### Prerequisites
+        - **[Python 3.8+](https://www.python.org/)**
+        - **[pip](https://pip.pypa.io/en/stable/installation/)**
+        - **[Git](https://git-scm.com/book/en/v2/Getting-Started-Installing-Git)** (to clone repo)
+        - **Build Tools** (`pip install build`)
 
     ### Windows Installation
 
@@ -46,14 +46,18 @@ Whether you are looking to track wallet performance, be a plugin developer, coll
       ```
     #### Option 2: Manual Installation (no make)  
     - Clone the repository or download from [Releases](https://github.com/LetsStartWithPurple/WalletWave/releases)
+
     - Navigate to project directory
+
     - Create virtual environment
       ```bash
       python3 -m venv .venv
       ```
+
     - Activate virtual environment  
         **Powershell**  ```.venv\Scripts\Activate.ps1```  
         **Command Prompt** ```.venv\Scripts\activate.bat```
+
     - Install dependencies:
       ```bash
       pip install --upgrade pip
@@ -61,6 +65,7 @@ Whether you are looking to track wallet performance, be a plugin developer, coll
       ```bash
       pip install .
       ```
+
     - Run WalletWave:
       ```bash
       walletwave 
