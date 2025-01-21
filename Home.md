@@ -4,6 +4,7 @@
 **WalletWave** is a Python-based tool for analyzing Solana wallet transactions. Designed for copy-traders or crypto enthusiasts who want to get an edge into the meme token market. WalletWave offers features like:
 
 - **Transaction Analysis:** View Profit and Loss (PNL), trades, and balances
+- **GMGN Risk Analysis:** GMGN.ai risk statistics are shown along with the wallet performance data. 
 - **Custom Plugins:** Extend the functionality with custom modular plugins
 - **Export Options:** Export data to CSV or TXT for further analysis
 - **Cross-Platform:** Works with any operating system that has Python 3.8 or higher installed
@@ -12,20 +13,20 @@ Whether you are looking to track wallet performance, be a plugin developer, coll
 
 ## Getting Started
 1. **Installation**  
-Learn how to install WalletWave on your system:
-- Windows Installation
-- Linux Installation
+- Learn how to install WalletWave on your system:
+    - Windows Installation
+    - Linux Installation
 
 2. **Configuration**   
-Customize WalletWave to fit your needs:
-- [Program Configurations](https://github.com/LetsStartWithPurple/WalletWave/wiki/Program-Configurations)
+- Customize WalletWave to fit your needs:
+    - [Program Configurations](https://github.com/LetsStartWithPurple/WalletWave/wiki/Program-Configurations)
 
 3. **Using WalletWave**  
-Understand how to use WalletWave's features:
+- Understand how to use WalletWave's features:
 
 4. **Plugin Development**  
-Learn how to extend WalletWave:
-> Coming soon...
+- Learn how to extend WalletWave by making your own plugins!
+    - [Plugin Development](https://github.com/LetsStartWithPurple/WalletWave/wiki/2.-Plugin-Development)
 
 ---
 ## Community and Support  
