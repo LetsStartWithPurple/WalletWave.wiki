@@ -14,8 +14,59 @@ Whether you are looking to track wallet performance, be a plugin developer, coll
 ## Getting Started
 1. **Installation**  
 - Learn how to install WalletWave on your system:
-    - Windows Installation
-    - Linux Installation
+    ### Prerequisites
+    - **[Python 3.8+](https://www.python.org/)**
+    - **[pip](https://pip.pypa.io/en/stable/installation/)**
+    - **[Git](https://git-scm.com/book/en/v2/Getting-Started-Installing-Git)** (to clone repo)
+    - **Build Tools** (`pip install build`)
+
+    ### Windows Installation
+
+    #### Option 1: Using `make`
+    - Install `make` via [Chocolatey](https://chocolatey.org/) or [GnuWin32](http://gnuwin32.sourceforge.net/).
+    - Clone the repository or download from [Releases](https://github.com/LetsStartWithPurple/WalletWave/releases)
+      ```bash
+      git clone  https://github.com/LetsStartWithPurple/WalletWave.git
+      ``` 
+    - Change Directory
+       ```bash
+       cd WalletWave 
+       ```
+    - Install with make
+      ```bash
+      make install
+      ```
+    - Activate virtual environment  
+        **Powershell**  ```.venv\Scripts\Activate.ps1```  
+        **Command Prompt** ```.venv\Scripts\activate.bat```  
+
+    - Run WalletWave
+      ```bash 
+      walletwave 
+      ```
+    #### Option 2: Manual Installation (no make)  
+    - Clone the repository or download from [Releases](https://github.com/LetsStartWithPurple/WalletWave/releases)
+    - Navigate to project directory
+    - Create virtual environment
+      ```bash
+      python3 -m venv .venv
+      ```
+    - Activate virtual environment  
+        **Powershell**  ```.venv\Scripts\Activate.ps1```  
+        **Command Prompt** ```.venv\Scripts\activate.bat```
+    - Install dependencies:
+      ```bash
+      pip install --upgrade pip
+      ```
+      ```bash
+      pip install .
+      ```
+    - Run WalletWave:
+      ```bash
+      walletwave 
+      ```
+
+    ### Linux Installation
 
 2. **Configuration**   
 - Customize WalletWave to fit your needs:
