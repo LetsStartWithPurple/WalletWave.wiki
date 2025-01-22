@@ -86,9 +86,15 @@ Join the WalletWave community to share ideas, ask questions, or contribute:
 > - **Program Issues:** [Report bugs](https://github.com/LetsStartWithPurple/WalletWave/issues)
 
 ## Contributing  
-We welcome contributions! If you'd like to help improve WalletWave, please see:
+We welcome code contributions! If you'd like to help improve WalletWave, please see:
 - [Contributing Guidelines](https://github.com/LetsStartWithPurple/WalletWave/blob/main/CONTRIBUTING.md)
 - [Code of Conduct](https://github.com/LetsStartWithPurple/WalletWave/blob/main/CODE_OF_CONDUCT.md)
+
+> We will never solicit money from our users, but if you would like to donate to the project, here is the Solana address.
+> 
+> Solana Wallet Address: 2NbHvVDjpNf8hG9aDjLom57Z1SwgH1G3wgih1amyLLzS
+> 
+> Thank you so much for your support! Just by you using WalletWave fills my heart with joy and is contribution enough!
 
 ## Disclaimer  
 **WalletWave** is for educational and informational purposes only. Please do your own research and use additional tools for analysis before making any financial decisions. 
