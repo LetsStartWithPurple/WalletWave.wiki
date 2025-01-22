@@ -80,9 +80,10 @@ walletwave
 ---
 ## Community and Support  
 Join the WalletWave community to share ideas, ask questions, or contribute:
-- [GitHub Discussions](https://github.com/LetsStartWithPurple/WalletWave/discussions)
-- [Report Issues](https://github.com/LetsStartWithPurple/WalletWave/issues)
-- Discord (Coming Soon)
+> - **https://x.com/WalletWaveApp**
+> - [**Discord**](https://discord.gg/sunDQ8Xq)
+> - [**GitHub Discussion**](https://github.com/LetsStartWithPurple/WalletWave/discussions)
+> - **Program Issues:** [Report bugs](https://github.com/LetsStartWithPurple/WalletWave/issues)
 
 ## Contributing  
 We welcome contributions! If you'd like to help improve WalletWave, please see:
